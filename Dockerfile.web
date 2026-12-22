@@ -8,12 +8,11 @@ RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copiar los scripts de la aplicación y el modelo
-COPY app.py .
-COPY [placeholder] .
+# Copiar el script de la aplicación web
+COPY app_web.py .
 
-# Exponer el puerto en el que se ejecutará la aplicación
-EXPOSE 5500
+# Exponer el puerto en el que se ejecutará la aplicación de Streamlit
+EXPOSE 8501
 
-# Comando para ejecutar la aplicación cuando se inicie el contenedor
-CMD ["python", [placeholder]]
+# Comando para ejecutar la aplicación de Streamlit cuando se inicie el contenedor
+CMD ["streamlit", "run", "app_web.py"]
