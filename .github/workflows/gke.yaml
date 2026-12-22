@@ -108,7 +108,7 @@ jobs:
           kubectl apply -f web-deployment.yaml
           kubectl set image deployment/mlops-exam-api-deployment "*=$IMAGE_API"
           kubectl set image deployment/mlops-exam-web-deployment "*=$IMAGE_WEB"
-          kubectl rollout restart deployment/mlops-exam-api-deployment
+          kubectl rollout restart deployment/mlops-exam-api-deployment 
           kubectl rollout restart deployment/mlops-exam-web-deployment
           kubectl rollout status deployment/mlops-exam-api-deployment --timeout=180s
           kubectl rollout status deployment/mlops-exam-web-deployment --timeout=180s
